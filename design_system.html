@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — [Your Project Name]</title>
+<style>
+  /*
+   * AI-NATIVE DESIGN SYSTEM TEMPLATE
+   * ---------------------------------
+   * This file is your living design system. It travels with your codebase.
+   * Every AI coding session (Claude Code, Cursor, Codex) reads this file
+   * to generate UI components that match your brand.
+   *
+   * HOW TO USE:
+   * 1. Replace the CSS variables below with your brand values
+   * 2. Update the component examples to match your patterns
+   * 3. Commit to repo root
+   * 4. Point CLAUDE.md to this file (see starter kit CLAUDE.md snippet)
+   * 5. Every new component a developer adds should be added here too
+   *
+   * From the Self Aligned newsletter by @therobertta
+   * Based on Thariq Shihipar's (Anthropic) design_system.html pattern
+   */
+
+  :root {
+    /* ═══ BRAND PALETTE ═══ */
+    /* Replace these with your brand colors */
+    --primary: #5B785E;         /* Main accent — buttons, links, icons */
+    --primary-hover: #4A6A4D;   /* Pressed/hover state */
+    --primary-light: #dce8dd;   /* Subtle backgrounds, badges */
+
+    --surface: #FAF8F3;         /* Main background */
+    --surface-raised: #F5F3EE;  /* Cards, elevated surfaces */
+    --surface-white: #FFFFFF;   /* Modals, inputs */
+
+    --text-primary: #2B2B2B;    /* Headings, body text */
+    --text-secondary: #5C5C5C;  /* Secondary text */
+    --text-tertiary: #8B8B8B;   /* Placeholders, hints */
+
+    --border: #E8E5DF;          /* Card borders, dividers */
+    --border-focus: #5B785E;    /* Input focus rings */
+
+    --success: #16A34A;
+    --warning: #EA580C;
+    --error: #DC2626;
+    --info: #2563EB;
+
+    /* ═══ TYPOGRAPHY ═══ */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+    /* ═══ SPACING ═══ */
+    /* 8px grid system */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    /* ═══ RADII ═══ */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 48px 24px 120px; }
+  .section { margin-bottom: 64px; }
+
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 24px; font-weight: 600; margin-bottom: 16px; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+
+  .subtitle { color: var(--text-secondary); font-size: 16px; margin-bottom: 32px; }
+
+  /* Color swatches */
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .swatch {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-white);
+  }
+  .swatch-color { height: 64px; }
+  .swatch-info { padding: 10px 12px; }
+  .swatch-name { font-weight: 600; font-size: 13px; }
+  .swatch-hex { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+
+  /* Type specimens */
+  .type-specimen { margin-bottom: 16px; padding: 16px; background: var(--surface-white); border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .type-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-tertiary); margin-bottom: 4px; }
+
+  /* Component demos */
+  .demo-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .demo-box { padding: 24px; background: var(--surface-white); border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 16px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: var(--radius-md);
+    font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  .btn-lg { padding: 14px 28px; font-size: 16px; }
+
+  /* Inputs */
+  .input {
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md);
+    font-family: var(--font-sans); font-size: 14px; width: 100%; max-width: 320px;
+    background: var(--surface-white); transition: border-color 0.15s;
+  }
+  .input:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--primary-light); }
+
+  /* Cards */
+  .card {
+    background: var(--surface-white); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 24px;
+  }
+  .card-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .card-text { font-size: 14px; color: var(--text-secondary); }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: var(--radius-full);
+    font-size: 12px; font-weight: 600;
+  }
+  .badge-primary { background: var(--primary-light); color: var(--primary); }
+  .badge-success { background: #dcfce7; color: var(--success); }
+  .badge-warning { background: #fff7ed; color: var(--warning); }
+  .badge-error { background: #fef2f2; color: var(--error); }
+
+  /* Spacing demo */
+  .spacing-demo { display: flex; gap: 16px; align-items: flex-end; }
+  .spacing-block { background: var(--primary-light); border: 1px dashed var(--primary); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; color: var(--primary); }
+
+  /* Footer */
+  .footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-tertiary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Design System</h1>
+  <p class="subtitle">Living reference for [Your Project Name]. This file travels with the codebase. AI coding tools read it to generate consistent UI.</p>
+
+  <!-- ═══ COLORS ═══ -->
+  <div class="section">
+    <h2>Colors</h2>
+    <h3>Brand</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--primary)"></div><div class="swatch-info"><div class="swatch-name">Primary</div><div class="swatch-hex">#5B785E</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--primary-hover)"></div><div class="swatch-info"><div class="swatch-name">Primary Hover</div><div class="swatch-hex">#4A6A4D</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--primary-light)"></div><div class="swatch-info"><div class="swatch-name">Primary Light</div><div class="swatch-hex">#dce8dd</div></div></div>
+    </div>
+    <h3>Surfaces</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--surface)"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#FAF8F3</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--surface-raised)"></div><div class="swatch-info"><div class="swatch-name">Raised</div><div class="swatch-hex">#F5F3EE</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--surface-white)"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#FFFFFF</div></div></div>
+    </div>
+    <h3>Text</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--text-primary)"></div><div class="swatch-info"><div class="swatch-name">Primary</div><div class="swatch-hex">#2B2B2B</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--text-secondary)"></div><div class="swatch-info"><div class="swatch-name">Secondary</div><div class="swatch-hex">#5C5C5C</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--text-tertiary)"></div><div class="swatch-info"><div class="swatch-name">Tertiary</div><div class="swatch-hex">#8B8B8B</div></div></div>
+    </div>
+    <h3>Semantic</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--success)"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#16A34A</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--warning)"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#EA580C</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--error)"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#DC2626</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--info)"></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#2563EB</div></div></div>
+    </div>
+  </div>
+
+  <!-- ═══ TYPOGRAPHY ═══ -->
+  <div class="section">
+    <h2>Typography</h2>
+    <div class="type-specimen">
+      <div class="type-label">H1 — 32px / 700</div>
+      <div style="font-size: 32px; font-weight: 700;">The quick brown fox</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">H2 — 24px / 600</div>
+      <div style="font-size: 24px; font-weight: 600;">The quick brown fox</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">H3 — 18px / 600</div>
+      <div style="font-size: 18px; font-weight: 600;">The quick brown fox</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">Body — 16px / 400</div>
+      <div style="font-size: 16px;">The quick brown fox jumps over the lazy dog. This is what body text looks like at standard size with regular weight.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">Small — 14px / 400</div>
+      <div style="font-size: 14px; color: var(--text-secondary);">The quick brown fox jumps over the lazy dog. Secondary text, captions, metadata.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">Code — 14px / Mono</div>
+      <div style="font-family: var(--font-mono); font-size: 14px; background: var(--surface-raised); padding: 8px 12px; border-radius: var(--radius-sm);">const result = await agent.query(context);</div>
+    </div>
+  </div>
+
+  <!-- ═══ SPACING ═══ -->
+  <div class="section">
+    <h2>Spacing (8px Grid)</h2>
+    <div class="spacing-demo">
+      <div class="spacing-block" style="width: 4px; height: 4px;">1</div>
+      <div class="spacing-block" style="width: 8px; height: 8px;">2</div>
+      <div class="spacing-block" style="width: 12px; height: 12px;">3</div>
+      <div class="spacing-block" style="width: 16px; height: 16px;">4</div>
+      <div class="spacing-block" style="width: 24px; height: 24px;">5</div>
+      <div class="spacing-block" style="width: 32px; height: 32px;">6</div>
+      <div class="spacing-block" style="width: 48px; height: 48px;">7</div>
+      <div class="spacing-block" style="width: 64px; height: 64px;">8</div>
+    </div>
+  </div>
+
+  <!-- ═══ COMPONENTS ═══ -->
+  <div class="section">
+    <h2>Components</h2>
+
+    <h3>Buttons</h3>
+    <div class="demo-box">
+      <div class="demo-row">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+      <div class="demo-row">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+    </div>
+
+    <h3>Inputs</h3>
+    <div class="demo-box">
+      <div class="demo-row">
+        <input class="input" placeholder="Enter your email..." />
+      </div>
+    </div>
+
+    <h3>Cards</h3>
+    <div class="demo-box">
+      <div class="card">
+        <div class="card-title">Card Title</div>
+        <div class="card-text">This is a standard card component. Use for grouping related content with a clear visual boundary.</div>
+      </div>
+    </div>
+
+    <h3>Badges</h3>
+    <div class="demo-box">
+      <div class="demo-row">
+        <span class="badge badge-primary">Primary</span>
+        <span class="badge badge-success">Success</span>
+        <span class="badge badge-warning">Warning</span>
+        <span class="badge badge-error">Error</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ADD YOUR COMPONENTS BELOW ═══ -->
+  <div class="section">
+    <h2>Custom Components</h2>
+    <p style="color: var(--text-tertiary); font-size: 14px;">Add new components here as your team builds them. Every PR that adds a UI component should also add it to this section.</p>
+  </div>
+
+  <div class="footer">
+    <p>Generated with the AI-Native Design System Starter Kit from <a href="https://selfaligned.me" style="color: var(--primary);">Self Aligned</a> by @therobertta</p>
+    <p style="margin-top: 4px;">Last updated: [DATE]</p>
+  </div>
+
+</div>
+</body>
+</html>
